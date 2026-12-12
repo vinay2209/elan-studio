@@ -114,7 +114,12 @@ Deployed to Netlify under the account already signed in on this machine.
 - Netlify project: `elan-studio-india`
 - `public/_redirects` holds `/* /index.html 200` so deep links work on a SPA.
 
-Redeploy:
+### Continuous deployment
+The Netlify project is connected to this GitHub repository. Every push to `main`
+triggers a build (`npm run build`) and publishes `dist/`. Build settings live in
+`netlify.toml`, so they travel with the repo.
+
+Manual deploy, if ever needed:
 
 ```
 npm run build
