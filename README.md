@@ -114,6 +114,17 @@ Deployed to Netlify under the account already signed in on this machine.
 - Netlify project: `elan-studio-india`
 - `public/_redirects` holds `/* /index.html 200` so deep links work on a SPA.
 
+### Netlify "Powered by Netlify" badge
+Netlify injects a badge into the served HTML for projects on the free tier. It is
+not part of this codebase. It is switched off per project with the
+`built_with_badge_enabled` setting (Project configuration → General in the Netlify
+UI), which is already off for `elan-studio-india`. If the project is ever recreated,
+turn it off again:
+
+```
+netlify api updateSite --data '{"site_id":"<site-id>","body":{"built_with_badge_enabled":false}}'
+```
+
 ### Continuous deployment
 The Netlify project is connected to this GitHub repository. Every push to `main`
 triggers a build (`npm run build`) and publishes `dist/`. Build settings live in
